@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block contingut %}
+<section class="panell">
+  <h1>Catàleg</h1>
+  <p class="text-suau">Gestiona el teu progrés: pendent, en curs o acabat.</p>
+
+  <form class="formulari-alta" method="post" action="{{ url_for('crear_element') }}">
+    <h2>Afegir element</h2>
+    <div class="graella-formulari">
+      <label>Títol
+        <input type="text" name="titol" required>
+      </label>
+      <label>Autor/creador
+        <input type="text" name="autor_creador" required>
+      </label>
+      <label>Tipus
+        <select name="tipus" required>
+          <option value="">Selecciona...</option>
+          <option value="llibre">Llibre</option>
+          <option value="comic">Còmic</option>
+          <option value="pellicula">Pel·lícula</option>
+          <option value="joc">Joc</option>
+        </select>
+      </label>
+      <label>Estat inicial
+        <select name="estat">
+          <option value="pendent" selected>Pendent</option>
+          <option value="en_curs">En curs</option>
+          <option value="acabat">Acabat</option>
+        </select>
+      </label>
+      <label>Nota (només si acabat)
+        <input type="number" name="nota" min="1" max="10" step="1">
+      </label>
+      <label class="camp-ample">Comentari
+        <input type="text" name="comentari" placeholder="Opcional">
+      </label>
+    </div>
+    <button type="submit" class="boto-principal">Desar element</button>
+  </form>
+</section>
+
+<section class="panell">
+  <h2>Llistat d'elements</h2>
+  {% if elements %}
+    <div class="taula-embolcall">
+      <table class="taula">
+        <thead>
+          <tr>
+            <th>Títol</th>
+            <th>Autor/creador</th>
+            <th>Tipus</th>
+            <th>Estat</th>
+            <th>Nota</th>
+            <th>Data finalització</th>
+            <th>Comentari</th>
+            <th>Canvi ràpid</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for element in elements %}
+            <tr>
+              <td>{{ element.titol }}</td>
+              <td>{{ element.autor_creador }}</td>
+              <td>{{ element.tipus }}</td>
+              <td><span class="etiqueta estat-{{ element.estat }}">{{ element.estat }}</span></td>
+              <td>{{ element.nota if element.nota is not none else "-" }}</td>
+              <td>{{ element.data_finalitzacio if element.data_finalitzacio else "-" }}</td>
+              <td>{{ element.comentari if element.comentari else "-" }}</td>
+              <td>
+                <form class="formulari-inline" method="post" action="{{ url_for('canviar_estat', element_id=element.id) }}">
+                  <select name="estat" aria-label="Nou estat">
+                    <option value="pendent" {% if element.estat == 'pendent' %}selected{% endif %}>Pendent</option>
+                    <option value="en_curs" {% if element.estat == 'en_curs' %}selected{% endif %}>En curs</option>
+                    <option value="acabat" {% if element.estat == 'acabat' %}selected{% endif %}>Acabat</option>
+                  </select>
+                  <input type="number" name="nota" min="1" max="10" step="1" placeholder="Nota" value="{{ element.nota if element.nota is not none else '' }}">
+                  <button type="submit">Actualitzar</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="buit">Encara no hi ha elements al catàleg.</p>
+  {% endif %}
+</section>
+{% endblock %}

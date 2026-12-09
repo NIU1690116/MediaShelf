@@ -61,35 +61,37 @@ Iteració 1 (Nucli MVP)
 
     RF-03: El sistema MediaShelf ha de proveir a l'usuari la capacitat de visualitzar el llistat d'elements registrats mostrant títol, autor/creador, tipus, estat, nota (quan n'hi hagi) i comentari opcional.
 
-    RF-04: El sistema MediaShelf ha de proveir a l'usuari la capacitat de crear un nou element validant que el títol, l'autor/creador, el tipus i l'estat no estiguin buits i assignant per defecte l'estat 'pendent' si no s'indica un altre de vàlid.
+    RF-04: El sistema MediaShelf ha de proveir a l'usuari la capacitat de crear un nou element exigint títol, autor/creador, tipus i estat vàlids, i rebutjant registres amb camps obligatoris buits o invàlids.
 
-    RF-05: El sistema MediaShelf ha de proveir a l'usuari la capacitat de canviar ràpidament l'estat d'un element des del llistat entre 'pendent', 'en_curs' i 'acabat'.
+    RF-05: Si no s'indica un estat inicial en crear un element, el sistema MediaShelf ha d'assignar per defecte l'estat 'pendent'.
 
-    RF-06: Si un element no està en estat 'acabat', el sistema MediaShelf ha d'impedir assignar-li o mantenir-li una nota (nota ha de ser NULL).
+    RF-06: El sistema MediaShelf ha de proveir a l'usuari la capacitat de canviar l'estat d'un element des del llistat entre 'pendent', 'en_curs' i 'acabat'.
 
-    RF-07: Si un element passa a l'estat 'acabat', el sistema MediaShelf ha de registrar automàticament la data de finalització (YYYY-MM-DD) i permetre assignar una nota entera entre 1 i 10 (ambdós inclosos).
+    RF-07: Si un element no està en estat 'acabat', el sistema MediaShelf ha d'impedir assignar-li o mantenir-li una nota (nota ha de ser NULL).
 
-    RF-08: Si un element en estat 'acabat' o 'en_curs' torna a l'estat 'pendent', el sistema MediaShelf ha d'esborrar la nota (NULL) i esborrar la data de finalització (NULL).
+    RF-08: Si un element passa a l'estat 'acabat', el sistema MediaShelf ha de registrar automàticament la data de finalització (YYYY-MM-DD) i permetre assignar una nota entera entre 1 i 10 (ambdós inclosos).
+
+    RF-09: Si un element en estat 'acabat' o 'en_curs' torna a l'estat 'pendent', el sistema MediaShelf ha d'esborrar la nota (NULL) i esborrar la data de finalització (NULL).
 
     RNF-01: El sistema MediaShelf ha de ser capaç d'executar la seva suite de proves automatitzades amb pytest de manera aïllada i reproduïble.
 
 Iteració 2 (Manteniment complet del catàleg)
 
-    RF-09: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'editar els camps d'un element existent (títol, autor/creador, tipus, estat, nota i comentari) aplicant les mateixes regles de validació i negoci que l'alta i el canvi d'estat.
+    RF-10: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'editar els camps d'un element existent (títol, autor/creador, tipus, estat, nota i comentari) aplicant les mateixes regles de validació i negoci que l'alta i el canvi d'estat.
 
-    RF-10: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'esborrar un element existent després d'una confirmació explícita.
+    RF-11: Si l'usuari confirma l'esborrat d'un element existent, el sistema MediaShelf ha d'eliminar el registre del catàleg.
 
 Iteració 3 (Descobriment, etiquetes i estadístiques)
 
-    RF-11: El sistema MediaShelf ha de proveir a l'usuari la capacitat de cercar elements per coincidència parcial (insensible a majúscules/minúscules) en el títol o en l'autor/creador.
+    RF-12: El sistema MediaShelf ha de proveir a l'usuari la capacitat de cercar elements per coincidència parcial (insensible a majúscules/minúscules) en el títol o en l'autor/creador.
 
-    RF-12: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'aplicar filtres combinables per tipus, estat i etiqueta sobre el catàleg.
+    RF-13: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'aplicar filtres combinables per tipus, estat i etiqueta sobre el catàleg.
 
-    RF-13: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'ordenar els elements resultants per nota, data de finalització o títol.
+    RF-14: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'ordenar els elements resultants per nota, data de finalització o títol.
 
-    RF-14: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'assignar i gestionar etiquetes personalitzades per als elements del catàleg.
+    RF-15: El sistema MediaShelf ha de proveir a l'usuari la capacitat d'assignar i gestionar etiquetes personalitzades per als elements del catàleg.
 
-    RF-15: El sistema MediaShelf ha de proveir a l'usuari la capacitat de consultar un panell d'estadístiques amb el recompte d'elements acabats per mes i la nota mitjana per tipus d'element.
+    RF-16: El sistema MediaShelf ha de proveir a l'usuari la capacitat de consultar un panell d'estadístiques amb el recompte d'elements acabats per mes i la nota mitjana per tipus d'element.
 
 ## 5. Criteris d’acceptació i proves (Gherkin scenarios)
 Iteració 1 (Nucli MVP)
