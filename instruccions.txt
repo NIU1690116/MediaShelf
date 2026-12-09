@@ -1,0 +1,20 @@
+1. Executar l'aplicació web (Flask)Obre la terminal integrada a Visual 
+Studio Code (dins del contenidor Docker del projecte) i executa:  
+    python3 -m flask --app src.app run --host=0.0.0.0 --port=5000
+
+(també pots fer servir python3 src/app.py)
+
+Per obrir l'aplicació al navegador del ordinador:
+Ves a la pestanya PORTS de VS Code, busca el port 
+5000 i fes clic a Open in Browser, o bé Obre el navegador i entra directament
+a http://localhost:5000 (o [http://127.0.0.1:5000](http://127.0.0.1:5000)).
+Per aturar el servidor, prem Ctrl + C a la terminal.
+
+2. Executar els tests amb pytestA, pots executar tota la suite de proves o 
+només un fitxer concret:   
+- Executar tots els tests:
+    python3 -m pytest tests
+- Executar un fitxer de test concret (per exemple, la Iteració 1):
+    python3 -m pytest tests/test_iteracio1.py
+Executar els tests amb més detall (sortida verbose):
+    python3 -m pytest -v tests

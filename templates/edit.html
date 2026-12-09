@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block contingut %}
+<section class="panell">
+  <h1>Editar element</h1>
+  <p class="text-suau">Modifica les dades i desa els canvis.</p>
+
+  <form class="formulari-alta" method="post" action="{{ url_for('editar_element', element_id=element.id) }}">
+    <div class="graella-formulari">
+      <label>Títol
+        <input type="text" name="titol" required value="{{ element.titol }}">
+      </label>
+      <label>Autor/creador
+        <input type="text" name="autor_creador" required value="{{ element.autor_creador }}">
+      </label>
+      <label>Tipus
+        <select name="tipus" required>
+          <option value="llibre" {% if element.tipus == 'llibre' %}selected{% endif %}>Llibre</option>
+          <option value="comic" {% if element.tipus == 'comic' %}selected{% endif %}>Còmic</option>
+          <option value="pellicula" {% if element.tipus == 'pellicula' %}selected{% endif %}>Pel·lícula</option>
+          <option value="joc" {% if element.tipus == 'joc' %}selected{% endif %}>Joc</option>
+        </select>
+      </label>
+      <label>Estat
+        <select name="estat" required>
+          <option value="pendent" {% if element.estat == 'pendent' %}selected{% endif %}>Pendent</option>
+          <option value="en_curs" {% if element.estat == 'en_curs' %}selected{% endif %}>En curs</option>
+          <option value="acabat" {% if element.estat == 'acabat' %}selected{% endif %}>Acabat</option>
+        </select>
+      </label>
+      <label>Nota (només si acabat)
+        <input type="number" name="nota" min="1" max="10" step="1" value="{{ element.nota if element.nota is not none and element.nota != '' else '' }}">
+      </label>
+      <label class="camp-ample">Comentari
+        <input type="text" name="comentari" value="{{ element.comentari if element.comentari else '' }}">
+      </label>
+    </div>
+    <div class="accions-formulari">
+      <button type="submit" class="boto-principal">Desar canvis</button>
+      <a class="boto-secundari" href="{{ url_for('index') }}">Cancel·lar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

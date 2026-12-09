@@ -118,3 +118,39 @@ def actualitzar_estat_element(element_id, dades, ruta_bd=None):
         return cur.rowcount
     finally:
         conn.close()
+
+
+def actualitzar_element(element_id, dades, ruta_bd=None):
+    conn = obtenir_connexio(ruta_bd)
+    try:
+        cur = conn.execute(
+            """
+            UPDATE elements
+            SET titol = ?, autor_creador = ?, tipus = ?, estat = ?, nota = ?, comentari = ?, data_finalitzacio = ?
+            WHERE id = ?
+            """,
+            (
+                dades["titol"],
+                dades["autor_creador"],
+                dades["tipus"],
+                dades["estat"],
+                dades["nota"],
+                dades["comentari"],
+                dades["data_finalitzacio"],
+                element_id,
+            ),
+        )
+        conn.commit()
+        return cur.rowcount
+    finally:
+        conn.close()
+
+
+def eliminar_element(element_id, ruta_bd=None):
+    conn = obtenir_connexio(ruta_bd)
+    try:
+        cur = conn.execute("DELETE FROM elements WHERE id = ?", (element_id,))
+        conn.commit()
+        return cur.rowcount
+    finally:
+        conn.close()

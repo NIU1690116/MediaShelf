@@ -77,6 +77,12 @@
                   <input type="number" name="nota" min="1" max="10" step="1" placeholder="Nota" value="{{ element.nota if element.nota is not none else '' }}">
                   <button type="submit">Actualitzar</button>
                 </form>
+                <div class="accions-element">
+                  <a href="{{ url_for('editar_element_form', element_id=element.id) }}">Editar</a>
+                  <form class="formulari-eliminar" method="post" action="{{ url_for('eliminar_element_ruta', element_id=element.id) }}">
+                    <button type="submit" class="boto-perill">Eliminar</button>
+                  </form>
+                </div>
               </td>
             </tr>
           {% endfor %}

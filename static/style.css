@@ -93,3 +93,19 @@ input:focus, select:focus { outline: 2px solid #cfe3de; border-color: var(--acce
   .graella-formulari { grid-template-columns: 1fr; }
   .camp-ample { grid-column: span 1; }
 }
+
+.accions-formulari { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+.boto-secundari {
+  display: inline-block; padding: 10px 14px; border: 1px solid #bfc8c7; border-radius: 6px;
+  color: var(--tinta); text-decoration: none; font-family: Arial, sans-serif; background: #f7f6f3;
+}
+.boto-secundari:hover { background: #eceae5; }
+.accio-secundaria { margin: 6px 0 0; font-size: 0.85rem; }
+.accio-secundaria a { color: #2f5f8f; }
+
+.accions-element { display: flex; gap: 10px; align-items: center; margin-top: 6px; font-size: 0.85rem; font-family: Arial, sans-serif; }
+.formulari-eliminar { margin: 0; }
+.boto-perill {
+  background: #fff5f4; color: #a63a2b; border: 1px solid #e6c9c5; padding: 4px 8px; border-radius: 6px; cursor: pointer;
+}
+.boto-perill:hover { background: #fdecea; }

@@ -145,3 +145,41 @@ class Element:
         self.nota = dades["nota"]
         self.data_finalitzacio = dades["data_finalitzacio"]
         return self
+
+
+def preparar_element_per_actualitzacio(
+    titol,
+    autor_creador,
+    tipus,
+    estat,
+    nota=None,
+    comentari=None,
+    estat_anterior=None,
+    data_finalitzacio_actual=None,
+):
+    titol_net, autor_net, tipus_net, estat_net = validar_camps_obligatoris(
+        titol, autor_creador, tipus, estat
+    )
+    if not estat_net:
+        raise ErrorValidacio("L'estat és obligatori.")
+
+    nota_final = normalitzar_nota(nota, estat_net)
+    data_finalitzacio = calcular_data_finalitzacio(
+        estat_net,
+        estat_anterior=estat_anterior,
+        data_finalitzacio_actual=data_finalitzacio_actual,
+    )
+    if estat_net == "pendent":
+        nota_final = None
+        data_finalitzacio = None
+
+    comentari_net = _netejar_text(comentari) or None
+    return {
+        "titol": titol_net,
+        "autor_creador": autor_net,
+        "tipus": tipus_net,
+        "estat": estat_net,
+        "nota": nota_final,
+        "comentari": comentari_net,
+        "data_finalitzacio": data_finalitzacio,
+    }
