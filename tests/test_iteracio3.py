@@ -17,6 +17,7 @@ from src.db import (
     obtenir_element,
     obtenir_estadistiques,
 )
+from src.seed import poblar_bd_si_buida, preparar_element_demo
 
 
 @pytest.fixture()
@@ -219,3 +220,76 @@ def test_gs10_etiquetes_i_panell_estadistiques(client, ruta_bd_temporal):
     assert "2026-02" in cos
     assert "9.00" in cos
     assert "10.00" in cos
+
+
+def test_gs11_seed_idempotent_i_regles_negoci(ruta_bd_temporal):
+    insertats = poblar_bd_si_buida(ruta_bd_temporal)
+
+    assert insertats == 10
+    elements = llistar_elements(ruta_bd_temporal)
+    assert len(elements) == 10
+    assert {element["tipus"] for element in elements} == {
+        "llibre",
+        "comic",
+        "pellicula",
+        "joc",
+    }
+    assert all(element["etiquetes"] for element in elements)
+
+    for element in elements:
+        if element["estat"] == "acabat":
+            assert element["nota"] is not None
+            assert 1 <= element["nota"] <= 10
+            assert element["data_finalitzacio"] is not None
+        else:
+            assert element["nota"] is None
+            assert element["data_finalitzacio"] is None
+
+    mesos = {
+        element["data_finalitzacio"][:7]
+        for element in elements
+        if element["data_finalitzacio"]
+    }
+    assert len(mesos) == 6
+
+    assert poblar_bd_si_buida(ruta_bd_temporal) == 0
+    assert len(llistar_elements(ruta_bd_temporal)) == 10
+
+
+def test_seed_no_duplica_si_ja_hi_ha_elements(ruta_bd_temporal):
+    inicialitzar_bd(ruta_bd_temporal)
+    inserir_element(
+        {
+            "titol": "Element propi",
+            "autor_creador": "Autor",
+            "tipus": "llibre",
+            "estat": "pendent",
+            "nota": None,
+            "comentari": None,
+            "data_finalitzacio": None,
+        },
+        ruta_bd_temporal,
+    )
+
+    assert poblar_bd_si_buida(ruta_bd_temporal) == 0
+    elements = llistar_elements(ruta_bd_temporal)
+    assert len(elements) == 1
+    assert elements[0]["titol"] == "Element propi"
+
+
+def test_seed_reseteja_nota_i_data_fora_d_estat_acabat():
+    dades = preparar_element_demo(
+        {
+            "titol": "Torna a pendent",
+            "autor_creador": "Autor",
+            "tipus": "llibre",
+            "estat": "pendent",
+            "nota": 8,
+            "data_finalitzacio": "2026-02-01",
+            "etiquetes": ["prova"],
+        }
+    )
+
+    assert dades["estat"] == "pendent"
+    assert dades["nota"] is None
+    assert dades["data_finalitzacio"] is None

@@ -30,3 +30,5 @@
 - [x] Tasca 3.2: Implementar a `src/db.py` i `src/app.py` la cerca per títol o autor/creador, els filtres combinables per tipus, estat i etiqueta, i l'ordenació per nota, data de finalització o títol, integrant la barra de filtres a `templates/index.html`. (Requisits RF-12, RF-13, RF-14)
 - [x] Tasca 3.3: Implementar el càlcul d'estadístiques (recompte d'elements acabats per mes i nota mitjana per tipus d'element) i la vista/panell d'estadístiques (`templates/estadistiques.html` i enllaç de navegació). (Requisit RF-16)
 - [x] Tasca 3.4: Crear els tests d'integració a `tests/test_iteracio3.py` per als escenaris `GS-08`, `GS-09` i `GS-10`, executar `python3 -m pytest tests` complet i tancar amb el commit `feat: Iteracio 3 completada`. (Escenaris GS-08, GS-09, GS-10)
+
+- [x] Tasca 3.5: Implementar el script idempotent `src/seed.py` per poblar la base de dades buida amb 10 elements de demostració (llibres, còmics, pel·lícules, jocs, etiquetes i dates en diferents mesos) i verificar l'escenari `GS-11` amb `pytest`. (Requisit RF-17; Escenari GS-11)

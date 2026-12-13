@@ -93,6 +93,8 @@ Iteració 3 (Descobriment, etiquetes i estadístiques)
 
     RF-16: El sistema MediaShelf ha de proveir a l'usuari la capacitat de consultar un panell d'estadístiques amb el recompte d'elements acabats per mes i la nota mitjana per tipus d'element.
 
+    RF-17: Si la base de dades d'elements està buida en executar el script de dades inicials (`src/seed.py`), el sistema MediaShelf ha de carregar un conjunt predefinit de 10 elements de demostració (amb diversos tipus, estats, notes, dates de finalització i etiquetes) respectant totes les regles de negoci.
+
 ## 5. Criteris d’acceptació i proves (Gherkin scenarios)
 Iteració 1 (Nucli MVP)
 GS-01: Alta vàlida d'un element pendent
@@ -148,3 +150,10 @@ GS-10: Etiquetes personalitzades i panell d'estadístiques
     Atès que l'usuari ha assignat etiquetes (com "recomanat" o "retro") i té elements acabats de diferents tipus
     Quan accedeix a la vista d'estadístiques
     Aleshores visualitza el recompte d'elements acabats per mes i les notes mitjanes per tipus.
+
+GS-11: Precàrrega de dades de demostració sobre catàleg buit
+    Atès que la base de dades SQLite3 està inicialitzada i sense elements
+    Quan s'executa el script de precàrrega `python3 src/seed.py`
+    Aleshores s'insereixen 10 elements variats (llibres, còmics, pel·lícules i jocs) amb les seves etiquetes corresponents
+    I  tots els elements en estat `"pendent"` o `"en_curs"` mantenen la nota i la data de finalització buides (`NULL`), mentre que els `"acabat"` tenen nota entre `1` i `10` i data de finalització informada
+    I si es torna a executar el script amb dades ja existents, no es dupliquen els registres.

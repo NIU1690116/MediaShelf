@@ -18,3 +18,13 @@ només un fitxer concret:
     python3 -m pytest tests/test_iteracio1.py
 Executar els tests amb més detall (sortida verbose):
     python3 -m pytest -v tests
+
+
+3. Carregar dades de demostració (opcional)
+Per poblar la base de dades SQLite3 amb un conjunt predefinit de 10 elements
+de mostra (llibres, còmics, pel·lícules i jocs amb les seves etiquetes i dates), 
+executa des de l'arrel del projecte:
+    python3 src/seed.py
+(Si apareix algun error d'importació de mòduls, fes servir: python3 -m src.seed)
+Aquest script és idempotent: només insereix els registres si el catàleg està buit,
+de manera que executar-lo més d'un cop no duplica les dades.
