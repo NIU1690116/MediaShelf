@@ -26,7 +26,7 @@
 **Objectiu:** Incorporar cerca, filtres combinables, ordenació, etiquetes personalitzades i un panell d'estadístiques perquè l'aplicació s'ajusti completament a l'esboç funcional de MediaShelf.
 
 ### Tasques d'Execució:
-- [ ] Tasca 3.1: Ampliar l'esquema SQLite3 (`src/db.py`) amb les taules `etiquetes` i `element_etiqueta` (relació N:M) i adaptar l'alta i l'edició d'elements per assignar i gestionar etiquetes personalitzades. (Requisit RF-15)
-- [ ] Tasca 3.2: Implementar a `src/db.py` i `src/app.py` la cerca per títol o autor/creador, els filtres combinables per tipus, estat i etiqueta, i l'ordenació per nota, data de finalització o títol, integrant la barra de filtres a `templates/index.html`. (Requisits RF-12, RF-13, RF-14)
-- [ ] Tasca 3.3: Implementar el càlcul d'estadístiques (recompte d'elements acabats per mes i nota mitjana per tipus d'element) i la vista/panell d'estadístiques (`templates/estadistiques.html` i enllaç de navegació). (Requisit RF-16)
-- [ ] Tasca 3.4: Crear els tests d'integració a `tests/test_iteracio3.py` per als escenaris `GS-08`, `GS-09` i `GS-10`, executar `python3 -m pytest tests` complet i tancar amb el commit `feat: Iteracio 3 completada`. (Escenaris GS-08, GS-09, GS-10)
+- [x] Tasca 3.1: Ampliar l'esquema SQLite3 (`src/db.py`) amb les taules `etiquetes` i `element_etiqueta` (relació N:M) i adaptar l'alta i l'edició d'elements per assignar i gestionar etiquetes personalitzades. (Requisit RF-15)
+- [x] Tasca 3.2: Implementar a `src/db.py` i `src/app.py` la cerca per títol o autor/creador, els filtres combinables per tipus, estat i etiqueta, i l'ordenació per nota, data de finalització o títol, integrant la barra de filtres a `templates/index.html`. (Requisits RF-12, RF-13, RF-14)
+- [x] Tasca 3.3: Implementar el càlcul d'estadístiques (recompte d'elements acabats per mes i nota mitjana per tipus d'element) i la vista/panell d'estadístiques (`templates/estadistiques.html` i enllaç de navegació). (Requisit RF-16)
+- [x] Tasca 3.4: Crear els tests d'integració a `tests/test_iteracio3.py` per als escenaris `GS-08`, `GS-09` i `GS-10`, executar `python3 -m pytest tests` complet i tancar amb el commit `feat: Iteracio 3 completada`. (Escenaris GS-08, GS-09, GS-10)

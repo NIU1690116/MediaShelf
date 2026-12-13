@@ -15,6 +15,28 @@ def _netejar_text(valor):
     return str(valor).strip()
 
 
+def normalitzar_etiquetes(etiquetes):
+    if etiquetes is None:
+        return []
+    if isinstance(etiquetes, str):
+        valors = etiquetes.split(",")
+    else:
+        valors = list(etiquetes)
+
+    vistes = set()
+    resultat = []
+    for valor in valors:
+        nom = _netejar_text(valor)
+        if not nom:
+            continue
+        clau = nom.casefold()
+        if clau in vistes:
+            continue
+        vistes.add(clau)
+        resultat.append(nom)
+    return resultat
+
+
 def validar_camps_obligatoris(titol, autor_creador, tipus, estat=None):
     titol_net = _netejar_text(titol)
     autor_net = _netejar_text(autor_creador)
@@ -67,7 +89,7 @@ def calcular_data_finalitzacio(estat_nou, estat_anterior=None, data_finalitzacio
     return None
 
 
-def preparar_element_per_creacio(titol, autor_creador, tipus, estat=None, nota=None, comentari=None):
+def preparar_element_per_creacio(titol, autor_creador, tipus, estat=None, nota=None, comentari=None, etiquetes=None):
     titol_net, autor_net, tipus_net, estat_net = validar_camps_obligatoris(
         titol, autor_creador, tipus, estat
     )
@@ -83,6 +105,7 @@ def preparar_element_per_creacio(titol, autor_creador, tipus, estat=None, nota=N
         "nota": nota_final,
         "comentari": comentari_net,
         "data_finalitzacio": data_finalitzacio,
+        "etiquetes": normalitzar_etiquetes(etiquetes),
     }
 
 
@@ -156,6 +179,7 @@ def preparar_element_per_actualitzacio(
     comentari=None,
     estat_anterior=None,
     data_finalitzacio_actual=None,
+    etiquetes=None,
 ):
     titol_net, autor_net, tipus_net, estat_net = validar_camps_obligatoris(
         titol, autor_creador, tipus, estat
@@ -182,4 +206,5 @@ def preparar_element_per_actualitzacio(
         "nota": nota_final,
         "comentari": comentari_net,
         "data_finalitzacio": data_finalitzacio,
+        "etiquetes": normalitzar_etiquetes(etiquetes),
     }

@@ -8,9 +8,15 @@
 </head>
 <body>
   <header class="capcalera">
-    <div class="contenidor">
-      <p class="marca">MediaShelf</p>
-      <p class="subtitol">Biblioteca personal de llibres, còmics, pel·lícules i jocs</p>
+    <div class="contenidor capcalera-contingut">
+      <div>
+        <p class="marca">MediaShelf</p>
+        <p class="subtitol">Biblioteca personal de llibres, còmics, pel·lícules i jocs</p>
+      </div>
+      <nav class="navegacio" aria-label="Navegació principal">
+        <a href="{{ url_for('index') }}" {% if request.path == url_for('index') %}class="actiu"{% endif %}>Catàleg</a>
+        <a href="{{ url_for('estadistiques') }}" {% if request.path == url_for('estadistiques') %}class="actiu"{% endif %}>Estadístiques</a>
+      </nav>
     </div>
   </header>
   <main class="contenidor">

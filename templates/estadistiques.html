@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block contingut %}
+<section class="panell">
+  <h1>Estadístiques</h1>
+  <p class="text-suau">Resum del teu ritme de consum i de les notes del catàleg.</p>
+
+  <div class="targetes-estadistiques">
+    <div class="targeta-estadistica">
+      <span class="targeta-valor">{{ estadistiques.total_elements }}</span>
+      <span class="targeta-etiqueta">Elements al catàleg</span>
+    </div>
+    <div class="targeta-estadistica">
+      <span class="targeta-valor">{{ estadistiques.total_acabats }}</span>
+      <span class="targeta-etiqueta">Elements acabats</span>
+    </div>
+  </div>
+</section>
+
+<section class="panell">
+  <h2>Elements acabats per mes</h2>
+  {% if estadistiques.acabats_per_mes %}
+    <div class="taula-embolcall">
+      <table class="taula">
+        <thead>
+          <tr>
+            <th>Mes</th>
+            <th>Elements acabats</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for fila in estadistiques.acabats_per_mes %}
+            <tr>
+              <td>{{ fila.mes }}</td>
+              <td>{{ fila.total }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="buit">Encara no hi ha elements acabats.</p>
+  {% endif %}
+</section>
+
+<section class="panell">
+  <h2>Nota mitjana per tipus d'element</h2>
+  {% set noms_tipus = {'llibre': 'Llibre', 'comic': 'Còmic', 'pellicula': 'Pel·lícula', 'joc': 'Joc'} %}
+  <div class="taula-embolcall">
+    <table class="taula">
+      <thead>
+        <tr>
+          <th>Tipus</th>
+          <th>Elements valorats</th>
+          <th>Nota mitjana</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fila in estadistiques.nota_mitjana_per_tipus %}
+          <tr>
+            <td>{{ noms_tipus[fila.tipus] }}</td>
+            <td>{{ fila.total }}</td>
+            <td>{{ '%.2f'|format(fila.mitjana) if fila.mitjana is not none else '-' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

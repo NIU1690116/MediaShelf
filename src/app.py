@@ -10,7 +10,9 @@ from src.db import (
     inicialitzar_bd,
     inserir_element,
     llistar_elements,
+    llistar_etiquetes,
     obtenir_element,
+    obtenir_estadistiques,
     obtenir_ruta_bd,
 )
 from src.models import (
@@ -37,8 +39,30 @@ def crear_app(ruta_bd=None, testing=False):
 
     @app.get("/")
     def index():
-        elements = llistar_elements(app.config["RUTA_BD"])
-        return render_template("index.html", elements=elements)
+        filtres = {
+            "cerca": request.args.get("cerca", "").strip(),
+            "tipus": request.args.get("tipus", "").strip(),
+            "estat": request.args.get("estat", "").strip(),
+            "etiqueta": request.args.get("etiqueta", "").strip(),
+            "ordre": request.args.get("ordre", "").strip(),
+        }
+        elements = llistar_elements(
+            app.config["RUTA_BD"],
+            cerca=filtres["cerca"] or None,
+            tipus=filtres["tipus"] or None,
+            estat=filtres["estat"] or None,
+            etiqueta=filtres["etiqueta"] or None,
+            ordre=filtres["ordre"] or None,
+        )
+        etiquetes = llistar_etiquetes(app.config["RUTA_BD"])
+        return render_template(
+            "index.html", elements=elements, etiquetes=etiquetes, filtres=filtres
+        )
+
+    @app.get("/estadistiques")
+    def estadistiques():
+        dades = obtenir_estadistiques(app.config["RUTA_BD"])
+        return render_template("estadistiques.html", estadistiques=dades)
 
     @app.post("/elements")
     def crear_element():
@@ -50,6 +74,7 @@ def crear_app(ruta_bd=None, testing=False):
                 estat=request.form.get("estat"),
                 nota=request.form.get("nota"),
                 comentari=request.form.get("comentari"),
+                etiquetes=request.form.get("etiquetes"),
             )
             inserir_element(dades, app.config["RUTA_BD"])
             flash("Element creat correctament.", "ok")
@@ -86,7 +111,8 @@ def crear_app(ruta_bd=None, testing=False):
         if element is None:
             flash("L'element no existeix.", "error")
             return redirect(url_for("index"))
-        return render_template("edit.html", element=element)
+        etiquetes_text = ", ".join(et.get("nom", "") for et in element["etiquetes"])
+        return render_template("edit.html", element=element, etiquetes_text=etiquetes_text)
 
     @app.post("/elements/<int:element_id>/editar")
     def editar_element(element_id):
@@ -105,6 +131,7 @@ def crear_app(ruta_bd=None, testing=False):
                 comentari=request.form.get("comentari"),
                 estat_anterior=element["estat"],
                 data_finalitzacio_actual=element["data_finalitzacio"],
+                etiquetes=request.form.get("etiquetes"),
             )
             actualitzat = actualitzar_element(element_id, dades, app.config["RUTA_BD"])
             if actualitzat == 0:
@@ -125,7 +152,14 @@ def crear_app(ruta_bd=None, testing=False):
                     "comentari": request.form.get("comentari", ""),
                 }
             )
-            return render_template("edit.html", element=element_form), 400
+            return (
+                render_template(
+                    "edit.html",
+                    element=element_form,
+                    etiquetes_text=request.form.get("etiquetes", ""),
+                ),
+                400,
+            )
 
     @app.post("/elements/<int:element_id>/eliminar")
     def eliminar_element_ruta(element_id):

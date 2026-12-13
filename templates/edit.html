@@ -33,6 +33,9 @@
       <label class="camp-ample">Comentari
         <input type="text" name="comentari" value="{{ element.comentari if element.comentari else '' }}">
       </label>
+      <label class="camp-ample">Etiquetes
+        <input type="text" name="etiquetes" value="{{ etiquetes_text }}" placeholder="Separades per comes (ex: ciència-ficció, recomanat)">
+      </label>
     </div>
     <div class="accions-formulari">
       <button type="submit" class="boto-principal">Desar canvis</button>
